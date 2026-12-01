@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { buildTableSnapshot, normalizeFieldValue, normalizeFieldMeta } from '../scripts/lib/normalize.mjs';
 import { encryptSnapshot, decryptSnapshot } from '../scripts/lib/crypto.mjs';
 import { parseCsv } from '../scripts/import-local.mjs';
+import { buildTableMarkdownDoc } from '../scripts/lib/ima-markdown.mjs';
 
 test('normalizeFieldValue handles all Feishu Bitable field types safely', () => {
   const richText = normalizeFieldValue(
@@ -134,4 +135,36 @@ test('parseCsv handles UTF-8 BOM, quoted commas, escaped quotes, and multiline c
   assert.deepEqual(rows[0], ['标题', '备注', '状态']);
   assert.deepEqual(rows[1], ['项目"甲",一期', '第一行\n第二行', '已确认']);
   assert.deepEqual(rows[2], ['项目乙', '普通', '待核验']);
+});
+
+test('buildTableMarkdownDoc formats clean RAG-ready Markdown and strips local image paths', () => {
+  const { table } = buildTableSnapshot({
+    tableId: 'tbl_demo',
+    tableName: '质量舆情事件',
+    rawFields: [
+      { field_id: 'f1', field_name: '事件名称', type: 1, is_primary: true },
+      { field_id: 'f2', field_name: '城市', type: 3 },
+      { field_id: 'f3', field_name: '简要经过', type: 1 },
+      { field_id: 'f4', field_name: '新闻链接', type: 15 }
+    ],
+    rawRecords: [
+      {
+        record_id: 'r1',
+        fields: {
+          '事件名称': '某项目外墙空鼓整改通报',
+          '城市': '澳门',
+          '简要经过': '现场已停工整改 ![本地图](file:///C:/a.png)',
+          '新闻链接': { text: '政府通报', link: 'https://example.com/news/1' }
+        }
+      }
+    ]
+  });
+  table.records[0].change = 'new';
+
+  const doc = buildTableMarkdownDoc(table, { syncedAt: '2026-12-01T08:00:00+08:00' });
+  assert.equal(doc.title, '质量舆情事件（2026-12-01 更新）');
+  assert.match(doc.content, /### 1\. 某项目外墙空鼓整改通报 【本周新增】/);
+  assert.match(doc.content, /\[政府通报\]\(https:\/\/example\.com\/news\/1\)/);
+  assert.doesNotMatch(doc.content, /file:\/\/\//);
+  assert.equal(doc.contentHash.length, 16);
 });

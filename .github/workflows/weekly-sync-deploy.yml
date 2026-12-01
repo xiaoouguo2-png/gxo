@@ -44,6 +44,10 @@ jobs:
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           SITE_ACCESS_CODE: ${{ secrets.SITE_ACCESS_CODE }}
+          IMA_CLIENT_ID: ${{ secrets.IMA_CLIENT_ID }}
+          IMA_API_KEY: ${{ secrets.IMA_API_KEY }}
+          IMA_KB_ID: ${{ vars.IMA_KB_ID || 'ima_kb_btpa0R0o' }}
+          IMA_FOLDER_ID: ${{ vars.IMA_FOLDER_ID || 'folder_7533449766253376' }}
           FEISHU_WIKI_NODE_TOKEN: ${{ vars.FEISHU_WIKI_NODE_TOKEN || 'WZpEwKQ81irUr4ktFZ8c5Ua7nQb' }}
           FEISHU_APP_TOKEN: ${{ vars.FEISHU_APP_TOKEN }}
           FEISHU_TABLE_ID: ${{ vars.FEISHU_TABLE_ID }}
@@ -61,14 +65,22 @@ jobs:
             npm run sync:demo
           fi
 
-      - name: 保存本周哈希状态（仅记录记录ID与哈希，不含业务明文，用于下周对比新增/更新）
+      - name: 保存本周哈希状态（仅记录记录ID与哈希，不含业务明文，用于下周对比新增/更新与 ima 去重）
         run: |
-          if [ -f data/sync-state.json ] && ! git diff --quiet data/sync-state.json 2>/dev/null; then
+          CHANGED=0
+          for f in data/sync-state.json data/ima-sync-state.json; do
+            if [ -f "$f" ] && ! git diff --quiet "$f" 2>/dev/null; then
+              CHANGED=1
+            fi
+          done
+          if [ "$CHANGED" = "1" ] || [ -n "$(git status --porcelain data/sync-state.json data/ima-sync-state.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/sync-state.json
-            git commit -m "chore: update weekly sync diff state [skip ci]"
-            git push
+            git add -f data/sync-state.json data/ima-sync-state.json 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update weekly sync diff state [skip ci]"
+              git push
+            fi
           fi
 
       - name: 打包 GitHub Pages 静态站点

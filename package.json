@@ -7,6 +7,8 @@
   "scripts": {
     "sync": "node scripts/sync-feishu.mjs",
     "sync:demo": "node scripts/sync-feishu.mjs --demo",
+    "sync:ima": "node scripts/sync-ima.mjs",
+    "ima:kbs": "node scripts/ima-list-kbs.mjs",
     "import:csv": "node scripts/import-local.mjs",
     "dev": "node scripts/dev-server.mjs",
     "test": "node --test tests/*.test.mjs"

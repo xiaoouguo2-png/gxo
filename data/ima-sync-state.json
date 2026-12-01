@@ -1,0 +1,28 @@
+{
+  "syncedAt": "2026-12-01T09:03:02.026Z",
+  "knowledgeBaseId": "ima_kb_btpa0R0o",
+  "folderId": "folder_7533449766253376",
+  "tables": {
+    "tblHNs3VbxzeMVQZ": {
+      "contentHash": "3003fa8bea358a3a",
+      "title": "质量舆情事件（2026-12-01 更新）",
+      "docId": "7533455172720422",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75334551727204227406245208143216",
+      "syncedAt": "2026-12-01T09:01:18.101Z"
+    },
+    "tbljVKvVsPc0s4ZP": {
+      "contentHash": "9cbd2457c8d39793",
+      "title": "获奖公示记录（2026-12-01 更新）",
+      "docId": "7533455185295534",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75334551852955347406245208143216",
+      "syncedAt": "2026-12-01T09:01:18.101Z"
+    },
+    "tblqxysMtQyoVW4U": {
+      "contentHash": "968fe52e050c960a",
+      "title": "国家行业协会高等级交流会议（2026-12-01 更新）",
+      "docId": "7533455193683248",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75334551936832487406245208143216",
+      "syncedAt": "2026-12-01T09:01:18.101Z"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { FeishuWikiBitableClient } from './lib/feishu-client.mjs';
 import { buildTableSnapshot } from './lib/normalize.mjs';
 import { encryptSnapshot } from './lib/crypto.mjs';
 import { createDemoRawTable } from './lib/demo-data.mjs';
+import { syncSnapshotToIma } from './sync-ima.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -176,6 +177,11 @@ export async function runSync({ demo = false } = {}) {
   console.log(
     `[4/4] 同步完成！共 ${totalRecords} 条记录，已写入 web/data/snapshot.json${accessCode ? '（已启用 AES-256-GCM 口令加密）' : ''}。`
   );
+
+  if (!isDemo && !process.argv.includes('--skip-ima')) {
+    await syncSnapshotToIma(snapshot);
+  }
+
   return { meta, snapshot };
 }
 
