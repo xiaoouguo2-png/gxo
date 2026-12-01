@@ -1,0 +1,88 @@
+name: 每周同步飞书多维表格并发布网页
+
+on:
+  schedule:
+    # 每周一北京时间 08:00（UTC 00:00）自动执行 1 次
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      use_demo:
+        description: '强制使用示例数据测试部署（默认 false）'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-weekly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 同步飞书多维表格数据
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          SITE_ACCESS_CODE: ${{ secrets.SITE_ACCESS_CODE }}
+          FEISHU_WIKI_NODE_TOKEN: ${{ vars.FEISHU_WIKI_NODE_TOKEN || 'WZpEwKQ81irUr4ktFZ8c5Ua7nQb' }}
+          FEISHU_APP_TOKEN: ${{ vars.FEISHU_APP_TOKEN }}
+          FEISHU_TABLE_ID: ${{ vars.FEISHU_TABLE_ID }}
+          FEISHU_VIEW_ID: ${{ vars.FEISHU_VIEW_ID }}
+          SITE_TITLE: ${{ vars.SITE_TITLE }}
+          SITE_SUBTITLE: ${{ vars.SITE_SUBTITLE }}
+          FEISHU_API_BASE: ${{ vars.FEISHU_API_BASE || 'https://open.feishu.cn/open-apis' }}
+        run: |
+          if [ "${{ inputs.use_demo }}" = "true" ]; then
+            npm run sync:demo
+          elif [ -n "$FEISHU_APP_ID" ] && [ -n "$FEISHU_APP_SECRET" ]; then
+            npm run sync
+          else
+            echo "::warning::未配置 FEISHU_APP_ID 或 FEISHU_APP_SECRET，本次自动使用示例数据构建以验证页面部署。"
+            npm run sync:demo
+          fi
+
+      - name: 保存本周哈希状态（仅记录记录ID与哈希，不含业务明文，用于下周对比新增/更新）
+        run: |
+          if [ -f data/sync-state.json ] && ! git diff --quiet data/sync-state.json 2>/dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/sync-state.json
+            git commit -m "chore: update weekly sync diff state [skip ci]"
+            git push
+          fi
+
+      - name: 打包 GitHub Pages 静态站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布至 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,19 @@
+{
+  "name": "飞书多维表格数据看板",
+  "short_name": "多维表格看板",
+  "description": "每周自动同步飞书多维表格数据，支持手机与电脑浏览、检索、筛选与导出",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

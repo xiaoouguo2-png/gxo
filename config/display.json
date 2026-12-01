@@ -1,0 +1,37 @@
+{
+  "siteTitle": "网络信息检索数据看板",
+  "siteSubtitle": "每周自动同步 · 质量舆情 · 获奖公示 · 行业交流会议",
+  "sourceUrl": "https://cohlzhtweb.feishu.cn/wiki/WZpEwKQ81irUr4ktFZ8c5Ua7nQb",
+  "updateCadenceText": "每周一 08:00 自动更新",
+  "defaultViewMode": "auto",
+  "pageSize": 24,
+  "tableOverrides": {
+    "tblHNs3VbxzeMVQZ": {
+      "titleField": "事件名称",
+      "dateField": "发生时间",
+      "defaultSortOrder": "desc",
+      "pinnedFilters": ["城市", "事件类型", "证据等级"],
+      "hiddenFields": [],
+      "cardFields": ["城市", "事件类型", "证据等级", "项目名称", "总包单位", "简要经过", "新闻链接"],
+      "tableFields": ["事件名称", "城市", "事件类型", "发生时间", "项目名称", "总包单位", "证据等级", "新闻链接"]
+    },
+    "tbljVKvVsPc0s4ZP": {
+      "titleField": "成果或项目名称",
+      "dateField": "公示/发布时间",
+      "defaultSortOrder": "desc",
+      "pinnedFilters": ["信息状态", "证据等级", "奖项名称", "获奖单位"],
+      "hiddenFields": [],
+      "cardFields": ["信息状态", "证据等级", "奖项名称", "等级", "获奖单位", "公示单位", "原始网页链接"],
+      "tableFields": ["成果或项目名称", "信息状态", "奖项名称", "等级", "获奖单位", "公示/发布时间", "证据等级", "原始网页链接"]
+    },
+    "tblqxysMtQyoVW4U": {
+      "titleField": "会议名称",
+      "dateField": "会议日期",
+      "defaultSortOrder": "desc",
+      "pinnedFilters": ["信息状态", "主办行业协会"],
+      "hiddenFields": [],
+      "cardFields": ["信息状态", "主办行业协会", "会议地点", "报名截止日期", "会务费", "会议信息链接"],
+      "tableFields": ["会议名称", "信息状态", "主办行业协会", "会议日期", "报名截止日期", "会议地点", "会务费", "会议信息链接"]
+    }
+  }
+}

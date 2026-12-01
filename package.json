@@ -1,0 +1,17 @@
+{
+  "name": "feishu-bitable-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "飞书知识库多维表格每周自动同步与响应式网页/PWA 展示平台",
+  "scripts": {
+    "sync": "node scripts/sync-feishu.mjs",
+    "sync:demo": "node scripts/sync-feishu.mjs --demo",
+    "import:csv": "node scripts/import-local.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
