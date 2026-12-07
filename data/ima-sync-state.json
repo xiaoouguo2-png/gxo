@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T09:03:02.026Z",
+  "syncedAt": "2026-12-07T00:51:12.719Z",
   "knowledgeBaseId": "ima_kb_btpa0R0o",
   "folderId": "folder_7533449766253376",
   "tables": {
@@ -18,11 +18,11 @@
       "syncedAt": "2026-12-01T09:01:18.101Z"
     },
     "tblqxysMtQyoVW4U": {
-      "contentHash": "968fe52e050c960a",
-      "title": "国家行业协会高等级交流会议（2026-12-01 更新）",
-      "docId": "7533455193683248",
-      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75334551936832487406245208143216",
-      "syncedAt": "2026-12-01T09:01:18.101Z"
+      "contentHash": "9d70f7f1deaaca31",
+      "title": "国家行业协会高等级交流会议（2026-12-07 更新）",
+      "docId": "7535506166406484",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75355061664064847406245208143216",
+      "syncedAt": "2026-12-07T00:51:12.719Z"
     }
   }
 }
