@@ -1,28 +1,28 @@
 {
-  "syncedAt": "2026-12-07T00:51:12.719Z",
+  "syncedAt": "2026-12-11T09:17:31.335Z",
   "knowledgeBaseId": "ima_kb_btpa0R0o",
   "folderId": "folder_7533449766253376",
   "tables": {
     "tblHNs3VbxzeMVQZ": {
-      "contentHash": "3003fa8bea358a3a",
-      "title": "质量舆情事件（2026-12-01 更新）",
-      "docId": "7533455172720422",
-      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75334551727204227406245208143216",
-      "syncedAt": "2026-12-01T09:01:18.101Z"
+      "contentHash": "de11c4d2ceee8921",
+      "title": "质量舆情事件（2026-12-11 更新）",
+      "docId": "7537083136629404",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75370831366294047406245208143216",
+      "syncedAt": "2026-12-11T09:17:31.335Z"
     },
     "tbljVKvVsPc0s4ZP": {
-      "contentHash": "9cbd2457c8d39793",
-      "title": "获奖公示记录（2026-12-01 更新）",
-      "docId": "7533455185295534",
-      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75334551852955347406245208143216",
-      "syncedAt": "2026-12-01T09:01:18.101Z"
+      "contentHash": "80b34c032aa106b3",
+      "title": "获奖公示记录（2026-12-11 更新）",
+      "docId": "7537083149212113",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75370831492121137406245208143216",
+      "syncedAt": "2026-12-11T09:17:31.335Z"
     },
     "tblqxysMtQyoVW4U": {
-      "contentHash": "9d70f7f1deaaca31",
-      "title": "国家行业协会高等级交流会议（2026-12-07 更新）",
-      "docId": "7535506166406484",
-      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75355061664064847406245208143216",
-      "syncedAt": "2026-12-07T00:51:12.719Z"
+      "contentHash": "bc71620d8682394c",
+      "title": "国家行业协会高等级交流会议（2026-12-11 更新）",
+      "docId": "7537083161773482",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75370831617734827406245208143216",
+      "syncedAt": "2026-12-11T09:17:31.335Z"
     }
   }
 }
