@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-14T01:16:36.307Z",
+  "syncedAt": "2026-12-15T08:14:14.660Z",
   "tables": {
     "tblHNs3VbxzeMVQZ": {
       "reczz28Z1RSp9R0E": "4bbdfc757d1c548a",
@@ -81,6 +81,22 @@
       "reczz28kBn1p8CFt": "1d34054d7ce1f1f8",
       "reczz28kBn3vC9gS": "c216b9199aa9db49",
       "reczz28kBn5ouEA2": "026056eda1e9b955"
+    },
+    "tblaYjqBraJDsNGt": {
+      "reczz28lkqBjjgGY": "92e1b4e89d4bbcbe",
+      "reczz28lkqDZSe8Q": "2976f531bae38b71",
+      "reczz28lkqFOSrQK": "d9ed4dd766821ae2",
+      "reczz28lkqH1vAeZ": "759c607997666c85",
+      "reczz28lkqJDtim9": "30b802caa40ab4b3",
+      "reczz28lkqKrX5j7": "d881c765467ce763",
+      "reczz28lkqMhQ0W9": "e03ce48f8a21d361",
+      "reczz28lkqOXqWm1": "eb0a43c075fb2ed7",
+      "reczz28lkqQD4EVS": "6bfcba0baff96213",
+      "reczz28lkqRraoU8": "0b98c824903e8560",
+      "reczz28lkqTaJzno": "0e45d8835324a5fb",
+      "reczz28lkqVD5x83": "1d3c2754e912a2a2",
+      "reczz28lkqWyZEP0": "e70c60677a0d8ae6",
+      "reczz28lkqYiPJKn": "ae4f8dce9117dcbb"
     }
   }
 }
