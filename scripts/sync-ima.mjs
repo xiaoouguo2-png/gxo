@@ -63,44 +63,45 @@ export async function syncSnapshotToIma(snapshot, { force = false, dryRun = fals
       continue;
     }
 
-    if (!force && existingTitles.has(doc.title)) {
-      console.log(`      - 跳过「${doc.title}」：目标文件夹已存在同名文档`);
-      nextState.tables[table.tableId] = {
-        contentHash: doc.contentHash,
-        title: doc.title,
-        syncedAt: nextState.syncedAt
-      };
-      results.push({ tableId: table.tableId, title: doc.title, action: 'already_exists' });
-      continue;
+    let uploadTitle = doc.title;
+    if (!force && existingTitles.has(uploadTitle)) {
+      // 同日内容哈希发生变化时，附加修订时刻避免与当天旧版撞名
+      const hhmm = new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date()).replace(':', '');
+      uploadTitle = `${table.tableName}（${doc.dateStr}-${hhmm} 更新）`;
     }
 
     if (dryRun) {
-      console.log(`      [dry-run] 将创建并入库：${doc.title}（${doc.recordCount} 条，${Buffer.byteLength(doc.content, 'utf8')} 字节）`);
-      results.push({ tableId: table.tableId, title: doc.title, action: 'dry_run' });
+      console.log(`      [dry-run] 将创建并入库：${uploadTitle}（${doc.recordCount} 条，${Buffer.byteLength(doc.content, 'utf8')} 字节）`);
+      results.push({ tableId: table.tableId, title: uploadTitle, action: 'dry_run' });
       continue;
     }
 
     const { docId } = await client.importMarkdownNote({
-      title: doc.title,
+      title: uploadTitle,
       content: doc.content
     });
     const added = await client.addNoteToKnowledgeBase({
       knowledgeBaseId,
       folderId,
-      title: doc.title,
+      title: uploadTitle,
       docId
     });
 
     nextState.tables[table.tableId] = {
       contentHash: doc.contentHash,
-      title: doc.title,
+      title: uploadTitle,
       docId,
       mediaId: added?.media_id || '',
       syncedAt: nextState.syncedAt
     };
 
-    console.log(`      ✓ 已入库「${doc.title}」（${doc.recordCount} 条记录，docId=${docId}）`);
-    results.push({ tableId: table.tableId, title: doc.title, docId, action: 'uploaded' });
+    console.log(`      ✓ 已入库「${uploadTitle}」（${doc.recordCount} 条记录，docId=${docId}）`);
+    results.push({ tableId: table.tableId, title: uploadTitle, docId, action: 'uploaded' });
   }
 
   if (!dryRun) {
