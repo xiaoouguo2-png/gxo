@@ -1,6 +1,6 @@
 {
   "siteTitle": "网络信息检索数据看板",
-  "siteSubtitle": "每周自动同步 · 质量舆情 · 获奖公示 · 行业交流会议",
+  "siteSubtitle": "每周自动同步 · 质量舆情 · 获奖公示 · 行业会议 · 奖项申报动态",
   "sourceUrl": "https://cohlzhtweb.feishu.cn/wiki/WZpEwKQ81irUr4ktFZ8c5Ua7nQb",
   "updateCadenceText": "每周一 08:00 自动更新",
   "defaultViewMode": "auto",
@@ -32,6 +32,15 @@
       "hiddenFields": [],
       "cardFields": ["信息状态", "主办行业协会", "会议地点", "报名截止日期", "会务费", "会议信息链接"],
       "tableFields": ["会议名称", "信息状态", "主办行业协会", "会议日期", "报名截止日期", "会议地点", "会务费", "会议信息链接"]
+    },
+    "tblaYjqBraJDsNGt": {
+      "titleField": "动态标题",
+      "dateField": "发布日期",
+      "defaultSortOrder": "desc",
+      "pinnedFilters": ["奖项级别", "信息状态", "动态阶段"],
+      "hiddenFields": [],
+      "cardFields": ["信息状态", "奖项级别", "动态阶段", "奖项名称", "主办/发布单位", "申报/截止日期", "原文链接"],
+      "tableFields": ["动态标题", "信息状态", "奖项级别", "动态阶段", "发布日期", "申报/截止日期", "主办/发布单位", "原文链接"]
     }
   }
 }
