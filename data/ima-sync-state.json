@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-15T08:14:16.634Z",
+  "syncedAt": "2026-12-15T08:29:19.707Z",
   "knowledgeBaseId": "ima_kb_btpa0R0o",
   "folderId": "folder_7533449766253376",
   "tables": {
@@ -25,11 +25,11 @@
       "syncedAt": "2026-12-11T09:17:31.335Z"
     },
     "tblaYjqBraJDsNGt": {
-      "contentHash": "7e7e820994082779",
-      "title": "奖项申报与验收动态（2026-12-15 更新）",
-      "docId": "7538516770708869",
-      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75385167707088697406245208143216",
-      "syncedAt": "2026-12-15T08:14:16.634Z"
+      "contentHash": "95ef6ef9a2672cd4",
+      "title": "奖项申报与验收动态（2026-12-15-1629 更新）",
+      "docId": "7538520562358171",
+      "mediaId": "note_cls1_ed3ece1d1cc23ace3ba8ec22a1448d7c_75385205623581717406245208143216",
+      "syncedAt": "2026-12-15T08:29:19.707Z"
     }
   }
 }
